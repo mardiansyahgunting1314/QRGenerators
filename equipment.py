@@ -1,28 +1,18 @@
-import qrcode
-import os
+"""Generate red QR codes for equipment values."""
+from __future__ import annotations
 
-data_values = """
-99598b6a-a846-4d77-a868-4fa5f22101ca
-"""
+from pathlib import Path
+from typing import Optional, Sequence
 
-data_values = data_values.split()
+from qr_batch import QrCategory, run
 
-output_directory = "equipment"
+CATEGORY = QrCategory(name="equipment", color="red",
+                      output_dir=Path("equipment"), suffix="equipments")
 
-os.makedirs(output_directory, exist_ok=True)
 
-for i, data in enumerate(data_values, start=1):
-    qr = qrcode.QRCode(
-        version=1,
-        error_correction=qrcode.constants.ERROR_CORRECT_L,
-        box_size=10,
-        border=4,
-    )
-    qr.add_data(data)
-    qr.make(fit=True)
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    return run(CATEGORY, argv)
 
-    img = qr.make_image(fill_color="red", back_color="white")
 
-    # Save the QR code image with a unique filename
-    filename = f"{i:03d}_equipments.png"  # Format the filename with a leading zero
-    img.save(os.path.join(output_directory, filename))
+if __name__ == "__main__":
+    raise SystemExit(main())
